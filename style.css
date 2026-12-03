@@ -1,0 +1,302 @@
+/* ==========================================================
+   Mansionario dell'educatore
+   Palette e font in alto: modifica qui per cambiare l'aspetto
+   ========================================================== */
+:root {
+  --blu-scuro: #14375a;
+  --turchese: #2aa5a8;
+  --menta: #d9f2e6;
+  --verde: #4f9a5b;
+  --arancio: #e08a2c;
+  --crema: #fff6dd;
+  --oro: #e9b23a;
+  --testo: #1b2a3a;
+
+  --font-titoli: "Oswald", "Arial Narrow", Impact, sans-serif;
+  --font-testo: "Nunito", "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-testo);
+  color: var(--testo);
+  min-height: 100vh;
+  padding: 24px 12px;
+  /* sfondo: turchese che sfuma verso la menta, con puntini luminosi */
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,255,255,.35) 0 3px, transparent 4px),
+    radial-gradient(circle at 80% 35%, rgba(255,255,255,.35) 0 2px, transparent 3px),
+    radial-gradient(circle at 30% 75%, rgba(255,255,255,.3) 0 3px, transparent 4px),
+    linear-gradient(160deg, #8fd6d2 0%, #bfe8d6 45%, #f3e4b8 100%);
+  background-size: 160px 160px, 220px 220px, 190px 190px, 100% 100%;
+}
+
+/* ---------- Pergamena ---------- */
+.pergamena {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 22px 18px;
+  background: linear-gradient(180deg, #e9f8f1 0%, #f6f1dc 100%);
+  border: 6px solid var(--turchese);
+  border-radius: 28px;
+  box-shadow:
+    0 0 0 3px var(--oro),
+    0 0 0 8px rgba(255,255,255,.6),
+    0 14px 30px rgba(20,55,90,.25);
+  position: relative;
+}
+
+/* foglie decorative ai lati */
+.pergamena::before,
+.pergamena::after {
+  content: "ðŸŒ¿";
+  position: absolute;
+  top: 40%;
+  font-size: 2rem;
+  opacity: .8;
+}
+.pergamena::before { left: -22px; transform: rotate(-30deg); }
+.pergamena::after  { right: -22px; transform: scaleX(-1) rotate(-30deg); }
+
+/* ---------- Intestazione ---------- */
+.intestazione {
+  text-align: center;
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.stella {
+  color: var(--oro);
+  text-shadow: 0 0 12px rgba(233,178,58,.8);
+}
+.stella-grande {
+  display: block;
+  font-size: 2.2rem;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+h1 {
+  font-family: var(--font-titoli);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 9vw, 3.8rem);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  color: var(--blu-scuro);
+  text-shadow: 2px 2px 0 #fff, 4px 4px 0 rgba(42,165,168,.35);
+}
+
+.nastro {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 28px;
+  font-weight: 800;
+  font-size: clamp(.9rem, 3.4vw, 1.1rem);
+  color: #fff;
+  background: var(--blu-scuro);
+  border-radius: 6px;
+  position: relative;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%);
+}
+
+/* ---------- Lista comandamenti ---------- */
+.comandamenti {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ogni riga: 25% icona, 75% testo */
+.riga {
+  display: grid;
+  grid-template-columns: 25% 75%;
+  align-items: stretch;
+  min-height: 92px;
+  border-radius: 22px;
+  border: 3px solid var(--bordo);
+  background: linear-gradient(90deg, var(--sfondo-a), var(--sfondo-b));
+  box-shadow: 0 4px 0 var(--bordo), 0 8px 14px rgba(20,55,90,.15);
+  overflow: hidden;
+}
+
+/* colori per riga (cambia a piacere) */
+.c1  { --bordo: #2a7fb8; --sfondo-a: #bfe3f7; --sfondo-b: #eef8fd; --pastiglia: #2a7fb8; }
+.c2  { --bordo: #3aa070; --sfondo-a: #c8efd6; --sfondo-b: #f0fbf4; --pastiglia: #3aa070; }
+.c3  { --bordo: #d9962f; --sfondo-a: #ffe6b3; --sfondo-b: #fff8e6; --pastiglia: #d9962f; }
+.c4  { --bordo: #d9962f; --sfondo-a: #fff0cf; --sfondo-b: #fffaf0; --pastiglia: #c9832a; }
+.c5  { --bordo: #2a7fb8; --sfondo-a: #cfe6f7; --sfondo-b: #f1f8fd; --pastiglia: #2a6fa0; }
+.c6  { --bordo: #3aa070; --sfondo-a: #d3f0dd; --sfondo-b: #f3fbf6; --pastiglia: #2f8a5e; }
+.c7  { --bordo: #d9962f; --sfondo-a: #ffe9bd; --sfondo-b: #fff9e9; --pastiglia: #d9962f; }
+.c8  { --bordo: #2a7fb8; --sfondo-a: #c4e4f6; --sfondo-b: #eff8fd; --pastiglia: #2a7fb8; }
+.c9  { --bordo: #3aa070; --sfondo-a: #cdeed9; --sfondo-b: #f1fbf5; --pastiglia: #3aa070; }
+.c10 { --bordo: #d9962f; --sfondo-a: #ffe3ad; --sfondo-b: #fff7e2; --pastiglia: #d9962f; }
+
+/* ---------- Colonna icona (25%) ---------- */
+.icona {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.85), rgba(255,255,255,0) 70%);
+}
+
+.numero {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 6px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-titoli);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #fff;
+  background: var(--pastiglia);
+  border: 2px solid #fff;
+  border-radius: 999px;
+  box-shadow: 0 2px 4px rgba(0,0,0,.25);
+}
+
+.emoji {
+  font-size: clamp(2.2rem, 9vw, 3.4rem);
+  line-height: 1;
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,.2));
+}
+
+/* ---------- Colonna testo (75%) ---------- */
+.testo {
+  padding: 12px 18px 12px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.testo h2 {
+  font-family: var(--font-titoli);
+  font-weight: 700;
+  font-size: clamp(1rem, 3.8vw, 1.3rem);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  color: var(--blu-scuro);
+}
+
+.legge {
+  font-weight: 800;
+  font-size: clamp(.95rem, 3.6vw, 1.2rem);
+  line-height: 1.25;
+  margin: 2px 0;
+}
+
+.nota {
+  font-size: clamp(.85rem, 3.2vw, 1.02rem);
+  color: #3d4f63;
+}
+
+/* ---------- PiÃ¨ di pagina ---------- */
+.piede {
+  margin-top: 20px;
+  padding-top: 12px;
+  text-align: center;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  color: var(--blu-scuro);
+  border-top: 2px dashed rgba(20,55,90,.3);
+}
+
+/* ---------- Schermi molto piccoli ---------- */
+@media (max-width: 420px) {
+  .pergamena { padding: 20px 12px 14px; border-width: 5px; }
+  .pergamena::before, .pergamena::after { display: none; }
+  .testo { padding-right: 12px; }
+  .numero { min-width: 28px; height: 28px; font-size: 1rem; top: 6px; left: 6px; }
+}
+
+/* ---------- Schermi grandi: un po' piÃ¹ di respiro ---------- */
+@media (min-width: 800px) {
+  body { padding: 40px 20px; }
+  .pergamena { padding: 36px 36px 22px; }
+  .riga { min-height: 100px; }
+}
+
+
+/* ==========================================================
+   PAGINA PADEL (padel.html)
+   Tutte le regole sono sotto body.padel, quindi non toccano
+   la pagina del Mansionario.
+   ========================================================== */
+body.padel {
+  /* blu del campo, piÃ¹ scuro ai bordi come le pareti in vetro */
+  background:
+    radial-gradient(ellipse at 50% 45%, #2f84d8 0%, #1f66b5 55%, #144a8a 100%);
+  background-attachment: fixed;
+}
+
+/* linee bianche del campo: bordo, linee di servizio, linea centrale, rete */
+body.padel::before {
+  content: "";
+  position: fixed;
+  inset: 12px;
+  z-index: -1;
+  border: 4px solid rgba(255, 255, 255, .85);
+  background:
+    /* rete al centro */
+    linear-gradient(#e8edf2, #e8edf2) 0 50% / 100% 8px no-repeat,
+    /* linea centrale di servizio */
+    linear-gradient(rgba(255, 255, 255, .85), rgba(255, 255, 255, .85)) 50% 50% / 4px 50% no-repeat,
+    /* linee di servizio */
+    linear-gradient(rgba(255, 255, 255, .85), rgba(255, 255, 255, .85)) 0 25% / 100% 4px no-repeat,
+    linear-gradient(rgba(255, 255, 255, .85), rgba(255, 255, 255, .85)) 0 75% / 100% 4px no-repeat;
+  pointer-events: none;
+}
+
+.pannello {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 22px 18px;
+  background: rgba(255, 255, 255, .94);
+  border: 6px solid #d9e34a; /* giallo pallina */
+  border-radius: 28px;
+  box-shadow: 0 0 0 3px #fff, 0 16px 34px rgba(8, 30, 60, .45);
+}
+
+body.padel h1 {
+  color: #14375a;
+  text-shadow: 2px 2px 0 #fff, 4px 4px 0 rgba(217, 227, 74, .9);
+}
+
+body.padel .stella {
+  color: inherit;
+  text-shadow: none;
+}
+
+/* le tre immagini una sopra l'altra, a tutta larghezza del pannello */
+.locandine {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.locandine figure {
+  margin: 0;
+}
+
+.locandine img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 4px solid #fff;
+  border-radius: 18px;
+  background: #e3ecf7; /* si vede finchÃ© l'immagine carica */
+  box-shadow: 0 6px 14px rgba(8, 30, 60, .3);
+}
+
+@media (min-width: 800px) {
+  .pannello { padding: 36px 36px 22px; }
+}
